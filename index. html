@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>হ্যাপি নিউ ইয়ার ২০২৭! 🎉</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg1: #0b1026;
+      --bg2: #1c103b;
+      --gold: #ffd166;
+      --gold-dark: #f4a261;
+      --pink: #ff6b9d;
+      --cream: #fff8e7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow-x: hidden;
+      font-family: 'Noto Sans Bengali', sans-serif;
+      background: radial-gradient(circle at top, #22164a 0%, #0b1026 60%, #060814 100%);
+      color: #fff;
+    }
+
+    /* Background Stars */
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .star {
+      position: absolute;
+      background: #fff;
+      border-radius: 50%;
+      opacity: 0.7;
+      animation: twinkle var(--dur, 3s) infinite ease-in-out;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.25); }
+    }
+
+    /* Top Controls */
+    .top-bar {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      pointer-events: none;
+    }
+    .top-btn {
+      pointer-events: auto;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-family: 'Noto Sans Bengali', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      transition: transform 0.2s, background 0.2s;
+    }
+    .top-btn:active { transform: scale(0.94); }
+
+    /* Steps Container */
+    .step {
+      position: fixed;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 70px 18px 28px;
+      z-index: 10;
+      text-align: center;
+      overflow-y: auto;
+    }
+    .step.active {
+      display: flex;
+      animation: fadeIn 0.6s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1.title {
+      font-size: clamp(24px, 6vw, 38px);
+      font-weight: 800;
+      color: var(--gold);
+      text-shadow: 0 4px 20px rgba(255, 209, 102, 0.45);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+    p.subtitle {
+      font-size: clamp(14px, 3.8vw, 17px);
+      color: #e2e8f0;
+      max-width: 520px;
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+
+    .action-btn {
+      background: linear-gradient(135deg, #ffd166, #ff8fab);
+      color: #1f1033;
+      border: none;
+      padding: 13px 28px;
+      border-radius: 999px;
+      font-family: 'Noto Sans Bengali', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(255, 143, 171, 0.45);
+      transition: transform 0.2s, box-shadow 0.2s;
+      margin-top: 18px;
+    }
+    .action-btn:hover { transform: translateY(-2px) scale(1.03); }
+    .action-btn:active { transform: scale(0.95); }
+    .hidden { display: none !important; }
+
+    /* STEP 1: 4 Balloons */
+    .balloons-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      width: 100%;
+      max-width: 380px;
+      margin: 10px auto;
+    }
+    .balloon-slot {
+      position: relative;
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .balloon-wrap {
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: floatY var(--fdur, 3s) infinite ease-in-out;
+      transition: transform 0.2s;
+    }
+    .balloon-wrap:hover { transform: scale(1.08); }
+    .balloon-wrap:active { transform: scale(0.92); }
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-14px) rotate(2deg); }
+    }
+    .balloon-msg {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(255, 209, 102, 0.7);
+      color: var(--gold);
+      padding: 12px 14px;
+      border-radius: 16px;
+      font-size: 15px;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+      animation: popMsg 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+      text-align: center;
+      line-height: 1.4;
+      width: 92%;
+    }
+    @keyframes popMsg {
+      0% { opacity: 0; transform: scale(0.3); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    /* STEP 2: Cake & Candles */
+    .cake-stage {
+      position: relative;
+      width: 260px;
+      height: 220px;
+      margin: 10px auto 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+    }
+    .candles-row {
+      display: flex;
+      gap: 28px;
+      margin-bottom: -4px;
+      z-index: 3;
+    }
+    .candle {
+      width: 14px;
+      height: 54px;
+      background: linear-gradient(90deg, #ff758f, #ffccd5, #ff4d6d);
+      border-radius: 4px;
+      position: relative;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+    .candle::before {
+      content: '';
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      width: 2px;
+      height: 8px;
+      background: #222;
+      transform: translateX(-50%);
+    }
+    .flame {
+      position: absolute;
+      top: -28px;
+      left: 50%;
+      width: 16px;
+      height: 26px;
+      background: radial-gradient(circle at 50% 70%, #fff 10%, #ffd166 45%, #ff5400 90%);
+      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+      transform: translateX(-50%);
+      box-shadow: 0 0 18px #ffd166, 0 0 32px #ff5400;
+      animation: flicker 0.35s infinite alternate ease-in-out;
+    }
+    @keyframes flicker {
+      0% { transform: translateX(-50%) scale(0.95) rotate(-3deg); }
+      100% { transform: translateX(-50%) scale(1.08) rotate(3deg); }
+    }
+    .candle.out .flame {
+      display: none;
+    }
+    .smoke {
+      position: absolute;
+      top: -32px;
+      left: 50%;
+      width: 12px;
+      height: 12px;
+      background: rgba(255,255,255,0.6);
+      border-radius: 50%;
+      transform: translateX(-50%);
+      animation: smokeUp 1.2s forwards;
+      pointer-events: none;
+    }
+    @keyframes smokeUp {
+      0% { opacity: 0.8; transform: translate(-50%, 0) scale(0.6); }
+      100% { opacity: 0; transform: translate(-50%, -45px) scale(2.2); }
+    }
+    .cake-top {
+      width: 190px;
+      height: 46px;
+      background: #fff0f5;
+      border-radius: 18px 18px 8px 8px;
+      position: relative;
+      z-index: 2;
+      box-shadow: inset 0 -6px 0 #ffb3c6;
+    }
+    .cake-body {
+      width: 220px;
+      height: 76px;
+      background: linear-gradient(180deg, #ff8fab 0%, #fb6f92 100%);
+      border-radius: 12px 12px 20px 20px;
+      position: relative;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 20px;
+      color: #fff;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    }
+    .cake-plate {
+      width: 260px;
+      height: 14px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+    }
+
+    /* STEP 3: Curtain & Fireworks */
+    #step3 {
+      padding: 0;
+      overflow: hidden;
+    }
+    #fireworksCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .ny-content {
+      position: relative;
+      z-index: 2;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      width: 100%;
+    }
+    .ny-badge {
+      font-size: clamp(32px, 8vw, 56px);
+      font-weight: 800;
+      background: linear-gradient(90deg, #ffd166, #ff8fab, #70e000, #ffd166);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      color: transparent;
+      animation: shine 3s linear infinite;
+      margin-bottom: 12px;
+      text-shadow: 0 6px 30px rgba(255, 209, 102, 0.3);
+    }
+    @keyframes shine {
+      to { background-position: 200% center; }
+    }
+    .curtain-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      cursor: pointer;
+    }
+    .curtain-panel {
+      width: 50%;
+      height: 100%;
+      background: repeating-linear-gradient(
+        90deg,
+        #780000 0px,
+        #9d0208 22px,
+        #590000 44px
+      );
+      box-shadow: inset 0 0 60px rgba(0,0,0,0.65);
+      transition: transform 1.4s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+    .curtain-overlay.open .curtain-left { transform: translateX(-100%); }
+    .curtain-overlay.open .curtain-right { transform: translateX(100%); }
+    .curtain-overlay.open { pointer-events: none; }
+    .curtain-prompt {
+      position: absolute;
+      inset: 0;
+      z-index: 11;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      transition: opacity 0.4s;
+    }
+    .curtain-overlay.open .curtain-prompt { opacity: 0; }
+    .curtain-pill {
+      background: rgba(0,0,0,0.55);
+      border: 2px solid var(--gold);
+      color: var(--gold);
+      padding: 16px 28px;
+      border-radius: 999px;
+      font-size: 19px;
+      font-weight: 800;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+      animation: pulse 1.6s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    /* STEP 4: Scratch Cards */
+    .scratch-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      width: 100%;
+      max-width: 440px;
+      margin: 6px auto 14px;
+    }
+    .polaroid {
+      background: #fff;
+      padding: 8px 8px 26px;
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.45);
+      position: relative;
+      color: #222;
+    }
+    .scratch-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #1e293b;
+    }
+    .scratch-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .scratch-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+      touch-action: none;
+      transition: opacity 0.6s ease;
+    }
+    .scratch-canvas.done {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .polaroid-caption {
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: 6px;
+      color: #334155;
+    }
+
+    /* STEP 5: Peaceful Letter */
+    .letter-card {
+      background: linear-gradient(180deg, #fffdf5 0%, #fff3d6 100%);
+      color: #2d1e12;
+      width: 100%;
+      max-width: 480px;
+      border-radius: 20px;
+      padding: 26px 22px;
+      box-shadow: 0 18px 45px rgba(0,0,0,0.55);
+      border: 2px solid #f4a261;
+      text-align: left;
+      position: relative;
+      line-height: 1.8;
+      font-size: 15.5px;
+    }
+    .letter-heading {
+      font-size: 20px;
+      font-weight: 800;
+      color: #b5179e;
+      margin-bottom: 12px;
+    }
+    .letter-body {
+      white-space: pre-wrap;
+      margin-bottom: 18px;
+      font-weight: 600;
+    }
+    .letter-sign {
+      text-align: right;
+      font-weight: 800;
+      color: #9d0208;
+      font-size: 16px;
+    }
+
+    /* Center Chubby Cat Popup */
+    .cat-popup-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease;
+    }
+    .cat-popup-overlay.show {
+      opacity: 1;
+      visibility: visible;
+    }
+    .cat-popup-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform: scale(0.4) translateY(80px);
+      transition: transform 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .cat-popup-overlay.show .cat-popup-card {
+      transform: scale(1) translateY(0);
+    }
+    .cat-bubble {
+      background: #fff;
+      color: #1f1033;
+      padding: 12px 20px;
+      border-radius: 22px;
+      font-size: 16px;
+      font-weight: 800;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+      margin-bottom: 8px;
+      max-width: 300px;
+      text-align: center;
+      position: relative;
+      border: 3px solid var(--pink);
+    }
+    .cat-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -11px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 10px 10px 0;
+      border-style: solid;
+      border-color: var(--pink) transparent transparent;
+    }
+
+    /* Lightbox Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      z-index: 3000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal.show { display: flex; }
+    .modal img {
+      max-width: 92%;
+      max-height: 82vh;
+      border-radius: 14px;
+      border: 3px solid #fff;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.7);
+    }
+    .modal-box {
+      background: #1a1033;
+      border: 2px solid var(--gold);
+      border-radius: 20px;
+      padding: 22px;
+      width: 100%;
+      max-width: 400px;
+      color: #fff;
+    }
+    .modal-box h3 { color: var(--gold); margin-bottom: 14px; font-size: 18px; }
+    .modal-box label { display: block; font-size: 13px; margin: 10px 0 4px; color: #e2e8f0; }
+    .modal-box input, .modal-box textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      font-family: 'Noto Sans Bengali', sans-serif;
+      font-size: 14px;
+    }
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+      justify-content: flex-end;
+    }
+    .btn-secondary {
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-family: 'Noto Sans Bengali', sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <!-- Stars -->
+  <div class="stars" id="stars"></div>
+
+  <!-- Top Controls -->
+  <div class="top-bar">
+    <button class="top-btn" id="muteBtn" onclick="toggleMute()">🔊 সাউন্ড চালু</button>
+    <button class="top-btn" onclick="openCustomize()">কাস্টমাইজ করো ✏️</button>
+  </div>
+
+  <!-- STEP 1: Balloons -->
+  <section class="step active" id="step1">
+    <h1 class="title">তোমার জন্য ছোট্ট সারপ্রাইজ! 🎈</h1>
+    <p class="subtitle">প্রতিটি বেলুনে ট্যাপ করে ফাটাও আর দেখো ভেতরে কী লুকানো আছে!</p>
+    <div class="balloons-grid" id="balloonsGrid"></div>
+    <button class="action-btn hidden" id="toStep2Btn" onclick="goStep(2)">পরের ধাপে যাও 🎂</button>
+  </section>
+
+  <!-- STEP 2: Cake & Candles -->
+  <section class="step" id="step2">
+    <h1 class="title">ইচ্ছেটা মনে মনে বলো! 🎂</h1>
+    <p class="subtitle">প্রতিটি মোমবাতিতে ট্যাপ করে ফুঁ দিয়ে নিভিয়ে দাও!</p>
+    <div class="cake-stage">
+      <div class="candles-row" id="candlesRow">
+        <div class="candle" onclick="blowCandle(this, 0)"><div class="flame"></div></div>
+        <div class="candle" onclick="blowCandle(this, 1)"><div class="flame"></div></div>
+        <div class="candle" onclick="blowCandle(this, 2)"><div class="flame"></div></div>
+      </div>
+      <div class="cake-top"></div>
+      <div class="cake-body">২০২৭ 🎉</div>
+      <div class="cake-plate"></div>
+    </div>
+    <button class="action-btn hidden" id="toStep3Btn" onclick="goStep(3)">পর্দার ওপারে যাও ✨</button>
+  </section>
+
+  <!-- STEP 3: Curtain & Happy New Year -->
+  <section class="step" id="step3">
+    <canvas id="fireworksCanvas"></canvas>
+    <div class="ny-content">
+      <div class="ny-badge">হ্যাপি নিউ ইয়ার ২০২৭! 🎉</div>
+      <p class="subtitle" style="font-size: 18px; color: #fff8e7;">
+        নতুন বছর তোমার জীবনে নিয়ে আসুক অসংখ্য হাসি, সুস্বাস্থ্য আর দারুণ সব মুহূর্ত! ✨
+      </p>
+      <button class="action-btn" onclick="goStep(4)">স্ক্র্যাচ করে ছবিগুলো দেখো 📸</button>
+    </div>
+    <div class="curtain-overlay" id="curtainOverlay" onclick="openCurtain()">
+      <div class="curtain-panel curtain-left"></div>
+      <div class="curtain-panel curtain-right"></div>
+      <div class="curtain-prompt">
+        <div class="curtain-pill">পর্দা সরাতে এখানে ট্যাপ করো ✨</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 4: Scratch Photos -->
+  <section class="step" id="step4">
+    <h1 class="title">স্মৃতির পাতা 📸</h1>
+    <p class="subtitle">আঙুল দিয়ে ঘষে স্ক্র্যাচ করে ছবিগুলো বের করো! (ছবিতে ট্যাপ করলে বড় করে দেখাবে)</p>
+    <div class="scratch-grid" id="scratchGrid"></div>
+    <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
+      <button class="btn-secondary" onclick="revealAllPhotos()">সব ছবি একসাথে দেখাও 👀</button>
+      <button class="action-btn" style="margin-top:0;" onclick="goStep(5)">শেষে চিঠিটা পড়ো 💌</button>
+    </div>
+  </section>
+
+  <!-- STEP 5: Peaceful Letter -->
+  <section class="step" id="step5">
+    <div class="letter-card">
+      <div class="letter-heading" id="letterHeading">প্রিয় বন্ধু,</div>
+      <div class="letter-body" id="letterBody">হ্যাপি নিউ ইয়ার ২০২৭! 🎉
+
+নতুন বছরটা তোর একদম ফাটাফাটি কাটুক। কোনো ফালতু টেনশন নিবি না, সব সময় হাসিখুশি থাকবি আর নিজের মনের মতো করে বাঁচবি। যা যা স্বপ্ন দেখেছিস, এই বছর সব যেন পূরণ হয়!
+
+আর হ্যাঁ—সবচেয়ে জরুরি কথাটা ভুলে যাস না যেন: এই বছর কিন্তু আমাকে বেশি করে বিরিয়ানির ট্রিট দিবি! ভালো থাকিস, সুস্থ থাকিস, আর এভাবেই সবসময় পাশে থাকিস। 😊</div>
+      <div class="letter-sign" id="letterSign">— তোর বন্ধু ❤️</div>
+    </div>
+    <button class="action-btn" onclick="restartAll()">আবার প্রথম থেকে দেখো 🔄</button>
+  </section>
+
+  <!-- Center Chubby Cat Popup -->
+  <div class="cat-popup-overlay" id="catOverlay">
+    <div class="cat-popup-card">
+      <div class="cat-bubble" id="catBubble">ম্যাঁও! দারুণ!</div>
+      <svg width="130" height="120" viewBox="0 0 130 120">
+        <!-- Ears -->
+        <path d="M28 45 L18 14 L50 32 Z" fill="#ffe5ec" stroke="#ff6b9d" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M102 45 L112 14 L80 32 Z" fill="#ffe5ec" stroke="#ff6b9d" stroke-width="3" stroke-linejoin="round"/>
+        <!-- Chubby Round Body -->
+        <ellipse cx="65" cy="70" rx="50" ry="44" fill="#fff0f5" stroke="#ff6b9d" stroke-width="3.5"/>
+        <!-- Heart Eyes -->
+        <path d="M46 60 c-4-5-11-2-11 4 0 5 11 11 11 11 s11-6 11-11 c0-6-7-9-11-4z" fill="#ff2a6d"/>
+        <path d="M84 60 c-4-5-11-2-11 4 0 5 11 11 11 11 s11-6 11-11 c0-6-7-9-11-4z" fill="#ff2a6d"/>
+        <!-- Rosy Cheeks -->
+        <ellipse cx="32" cy="76" rx="8" ry="4.5" fill="#ffb3c6" opacity="0.8"/>
+        <ellipse cx="98" cy="76" rx="8" ry="4.5" fill="#ffb3c6" opacity="0.8"/>
+        <!-- Cute Smile -->
+        <path d="M56 80 Q65 88 74 80" fill="none" stroke="#ff4d6d" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="65" cy="76" r="2.8" fill="#ff4d6d"/>
+        <!-- Paws -->
+        <ellipse cx="42" cy="108" rx="12" ry="7" fill="#ffe5ec" stroke="#ff6b9d" stroke-width="2.5"/>
+        <ellipse cx="88" cy="108" rx="12" ry="7" fill="#ffe5ec" stroke="#ff6b9d" stroke-width="2.5"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="modal" id="lightboxModal" onclick="this.classList.remove('show')">
+    <img id="lightboxImg" src="" alt="ছবি" />
+  </div>
+
+  <!-- Customize Modal -->
+  <div class="modal" id="customModal">
+    <div class="modal-box">
+      <h3>কার্ডটি কাস্টমাইজ করো ✏️</h3>
+      <label>বন্ধুর নাম (যেমন: প্রিয় রাহুল,):</label>
+      <input type="text" id="inputName" />
+      <label>চিঠির লেখা:</label>
+      <textarea id="inputBody" rows="6"></textarea>
+      <label>তোমার নাম:</label>
+      <input type="text" id="inputSign" />
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closeCustomize()">বাতিল</button>
+        <button class="action-btn" style="margin-top:0; padding:10px 20px; font-size:14px;" onclick="saveCustomize()">সেভ করো</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Direct Image URLs
+    const PHOTOS = [
+      { url: 'https://i.postimg.cc/4mD584sH/IMG-20250604-WA0005.jpg', cap: 'সুন্দর স্মৃতি ১ ✨' },
+      { url: 'https://i.postimg.cc/MvCDsZqv/IMG-20260325-214159-759.jpg', cap: 'সুন্দর স্মৃতি ২ 😊' },
+      { url: 'https://i.postimg.cc/xXLPBr1d/IMG-20260325-WA0006.jpg', cap: 'সুন্দর স্মৃতি ৩ 🎉' },
+      { url: 'https://i.postimg.cc/tYWP43QD/IMG-20250604-WA0009.jpg', cap: 'সুন্দর স্মৃতি ৪ ❤️' }
+    ];
+
+    const BALLOONS = [
+      { color: '#ff4d6d', msg: 'সুস্বাস্থ্য ও হাসি! 😊', cat: 'ধপাক! প্রথম বেলুনটা গেল! ম্যাঁও~ 🥰' },
+      { color: '#ffd166', msg: 'স্বপ্ন পূরণ হোক! ✨', cat: 'ওয়াও! এই বছর তোর সব স্বপ্ন পূরণ হোক! 🌟' },
+      { color: '#4cc9f0', msg: 'টেনশন একদম নয়! 😎', cat: 'টেনশন ফুড়ুৎ! খালি মজা আর বিরিয়ানি! 🍗' },
+      { color: '#b5179e', msg: 'অনেক অনেক আনন্দ! 🎉', cat: 'ইয়েএএ! সব বেলুন শেষ, এবার কেকের পালা! 🎂' }
+    ];
+
+    const CANDLE_CATS = [
+      'ফুঁউউ! একটা মোমবাতি নিভল! 🌬️',
+      'আরে বাহ! আরেকটা গেল! 🔥',
+      'দারুণ! এবার পর্দা সরানোর পালা! ✨'
+    ];
+
+    const PHOTO_CATS = [
+      'ওরে বাবা! এই ছবিটা তো পুরো হিট! 📸',
+      'ম্যাঁও~ কী দারুণ হাসি রে! 😍',
+      'এই মুহূর্তটা সারাজীবন মনে থাকবে! 🥰',
+      'সবকটা ছবিই একদম জম্পেশ! 🎉'
+    ];
+
+    let isMuted = false;
+    let audioCtx = null;
+    let bgmTimer = null;
+    let poppedCount = 0;
+    let blownCount = 0;
+    let catTimer = null;
+    let fwAnimId = null;
+
+    // Create Stars
+    (function initStars() {
+      const container = document.getElementById('stars');
+      for (let i = 0; i < 65; i++) {
+        const s = document.createElement('div');
+        s.className = 'star';
+        const size = Math.random() * 2.5 + 1;
+        s.style.width = size + 'px';
+        s.style.height = size + 'px';
+        s.style.left = Math.random() * 100 + '%';
+        s.style.top = Math.random() * 100 + '%';
+        s.style.setProperty('--dur', (Math.random() * 3 + 2) + 's');
+        container.appendChild(s);
+      }
+    })();
+
+    // Audio Helpers
+    function ensureAudio() {
+      try {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      } catch (e) {}
+    }
+
+    function toggleMute() {
+      isMuted = !isMuted;
+      document.getElementById('muteBtn').textContent = isMuted ? '🔇 মিউট করা' : '🔊 সাউন্ড চালু';
+      if (isMuted) stopBGM();
+    }
+
+    function playPop() {
+      if (isMuted) return;
+      try {
+        ensureAudio();
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(520, audioCtx.currentTime);
+        o.frequency.exponentialRampToValueAtTime(90, audioCtx.currentTime + 0.14);
+        g.gain.setValueAtTime(0.3, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.15);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(); o.stop(audioCtx.currentTime + 0.16);
+      } catch (e) {}
+    }
+
+    function playChime() {
+      if (isMuted) return;
+      try {
+        ensureAudio();
+        [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+          const o = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          o.type = 'triangle';
+          o.frequency.value = freq;
+          const t = audioCtx.currentTime + i * 0.08;
+          g.gain.setValueAtTime(0.001, t);
+          g.gain.linearRampToValueAtTime(0.16, t + 0.03);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.45);
+          o.connect(g); g.connect(audioCtx.destination);
+          o.start(t); o.stop(t + 0.5);
+        });
+      } catch (e) {}
+    }
+
+    // Warm Celebration BGM (Strictly for Step 3)
+    function startBGM() {
+      stopBGM();
+      if (isMuted) return;
+      ensureAudio();
+      const chords = [
+        [261.63, 329.63, 392.00], // C
+        [196.00, 246.94, 293.66], // G
+        [220.00, 261.63, 329.63], // Am
+        [174.61, 220.00, 261.63]  // F
+      ];
+      const melody = [523.25, 659.25, 783.99, 659.25, 587.33, 659.25, 523.25, 783.99];
+      let step = 0;
+
+      function tick() {
+        if (isMuted) return;
+        try {
+          const now = audioCtx.currentTime;
+          const chord = chords[Math.floor(step / 2) % chords.length];
+          if (step % 2 === 0) {
+            chord.forEach(f => {
+              const o = audioCtx.createOscillator();
+              const g = audioCtx.createGain();
+              o.type = 'triangle';
+              o.frequency.value = f;
+              g.gain.setValueAtTime(0.001, now);
+              g.gain.linearRampToValueAtTime(0.045, now + 0.25);
+              g.gain.exponentialRampToValueAtTime(0.001, now + 1.15);
+              o.connect(g); g.connect(audioCtx.destination);
+              o.start(now); o.stop(now + 1.2);
+            });
+          }
+          const m = melody[step % melody.length];
+          const mo = audioCtx.createOscillator();
+          const mg = audioCtx.createGain();
+          mo.type = 'sine';
+          mo.frequency.value = m;
+          mg.gain.setValueAtTime(0.001, now);
+          mg.gain.linearRampToValueAtTime(0.09, now + 0.04);
+          mg.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+          mo.connect(mg); mg.connect(audioCtx.destination);
+          mo.start(now); mo.stop(now + 0.6);
+          step++;
+        } catch (e) {}
+      }
+      tick();
+      bgmTimer = setInterval(tick, 560);
+    }
+
+    function stopBGM() {
+      if (bgmTimer) {
+        clearInterval(bgmTimer);
+        bgmTimer = null;
+      }
+    }
+
+    // Center Chubby Cat Popup (~3.2s)
+    function showCat(text) {
+      const ov = document.getElementById('catOverlay');
+      document.getElementById('catBubble').textContent = text;
+      ov.classList.add('show');
+      if (catTimer) clearTimeout(catTimer);
+      catTimer = setTimeout(() => {
+        ov.classList.remove('show');
+      }, 3200);
+    }
+
+    // Render Step 1 Balloons
+    function renderBalloons() {
+      const grid = document.getElementById('balloonsGrid');
+      grid.innerHTML = '';
+      poppedCount = 0;
+      document.getElementById('toStep2Btn').classList.add('hidden');
+      BALLOONS.forEach((b, idx) => {
+        const slot = document.createElement('div');
+        slot.className = 'balloon-slot';
+        slot.innerHTML = `
+          <div class="balloon-wrap" style="--fdur:${2.6 + idx * 0.35}s" onclick="popBalloon(this, ${idx})">
+            <svg width="88" height="125" viewBox="0 0 88 125">
+              <defs>
+                <radialGradient id="bg${idx}" cx="35%" cy="30%" r="65%">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.7"/>
+                  <stop offset="35%" stop-color="${b.color}"/>
+                  <stop offset="100%" stop-color="${b.color}" stop-opacity="0.85"/>
+                </radialGradient>
+              </defs>
+              <path d="M44 92 Q40 108 48 123" stroke="#e2e8f0" stroke-width="2" fill="none"/>
+              <ellipse cx="44" cy="46" rx="34" ry="42" fill="url(#bg${idx})"/>
+              <polygon points="39,87 49,87 44,94" fill="${b.color}"/>
+            </svg>
+          </div>`;
+        grid.appendChild(slot);
+      });
+    }
+
+    function popBalloon(el, idx) {
+      playPop();
+      const slot = el.parentElement;
+      slot.innerHTML = `<div class="balloon-msg">${BALLOONS[idx].msg}</div>`;
+      showCat(BALLOONS[idx].cat);
+      poppedCount++;
+      if (poppedCount === BALLOONS.length) {
+        setTimeout(() => {
+          document.getElementById('toStep2Btn').classList.remove('hidden');
+        }, 700);
+      }
+    }
+
+    // Step 2 Candles
+    function blowCandle(el, idx) {
+      if (el.classList.contains('out')) return;
+      el.classList.add('out');
+      const smoke = document.createElement('div');
+      smoke.className = 'smoke';
+      el.appendChild(smoke);
+      playChime();
+      showCat(CANDLE_CATS[idx]);
+      blownCount++;
+      if (blownCount === 3) {
+        setTimeout(() => {
+          document.getElementById('toStep3Btn').classList.remove('hidden');
+        }, 800);
+      }
+    }
+
+    // Step Navigation
+    function goStep(n) {
+      document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+      document.getElementById('step' + n).classList.add('active');
+      if (n !== 3) {
+        stopBGM();
+        stopFireworks();
+      }
+      if (n === 4) {
+        initScratchCards();
+      }
+    }
+
+    // Step 3 Curtain & Fireworks
+    function openCurtain() {
+      const ov = document.getElementById('curtainOverlay');
+      if (ov.classList.contains('open')) return;
+      ov.classList.add('open');
+      playChime();
+      startBGM();
+      startFireworks();
+      setTimeout(() => showCat('হ্যাপি নিউ ইয়ার ২০২৭!! 🎉❤️'), 600);
+    }
+
+    let particles = [];
+    function startFireworks() {
+      const canvas = document.getElementById('fireworksCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      particles = [];
+
+      function burst() {
+        const cx = Math.random() * canvas.width;
+        const cy = Math.random() * (canvas.height * 0.55) + 40;
+        const colors = ['#ffd166', '#ff6b9d', '#4cc9f0', '#70e000', '#ffffff'];
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        for (let i = 0; i < 36; i++) {
+          const angle = (Math.PI * 2 * i) / 36;
+          const speed = Math.random() * 4 + 1.5;
+          particles.push({
+            x: cx, y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 1, color
+          });
+        }
+      }
+      burst();
+
+      function loop() {
+        ctx.fillStyle = 'rgba(11, 16, 38, 0.22)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        if (Math.random() < 0.05) burst();
+        particles.forEach((p, i) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.04;
+          p.alpha -= 0.015;
+          ctx.globalAlpha = Math.max(p.alpha, 0);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+          ctx.fill();
+          if (p.alpha <= 0) particles.splice(i, 1);
+        });
+        ctx.globalAlpha = 1;
+        fwAnimId = requestAnimationFrame(loop);
+      }
+      loop();
+    }
+
+    function stopFireworks() {
+      if (fwAnimId) {
+        cancelAnimationFrame(fwAnimId);
+        fwAnimId = null;
+      }
+    }
+
+    // Step 4 Scratch Cards
+    let scratchInitialized = false;
+    function initScratchCards() {
+      if (scratchInitialized) return;
+      scratchInitialized = true;
+      const grid = document.getElementById('scratchGrid');
+      grid.innerHTML = '';
+
+      PHOTOS.forEach((p, idx) => {
+        const card = document.createElement('div');
+        card.className = 'polaroid';
+        card.innerHTML = `
+          <div class="scratch-box">
+            <img src="${p.url}" alt="${p.cap}" onclick="openLightbox('${p.url}')" />
+            <canvas class="scratch-canvas" id="sc-${idx}"></canvas>
+          </div>
+          <div class="polaroid-caption">${p.cap}</div>`;
+        grid.appendChild(card);
+
+        const canvas = card.querySelector('canvas');
+        const ctx = canvas.getContext('2d');
+        const size = 240;
+        canvas.width = size;
+        canvas.height = size;
+
+        const grad = ctx.createLinearGradient(0, 0, size, size);
+        grad.addColorStop(0, '#ffd166');
+        grad.addColorStop(0.5, '#f4a261');
+        grad.addColorStop(1, '#e76f51');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, size, size);
+        ctx.fillStyle = '#3d1f0d';
+        ctx.font = 'bold 20px "Noto Sans Bengali", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('ঘষে দেখো ✨', size / 2, size / 2 + 8);
+
+        let drawing = false;
+        let done = false;
+
+        function scratch(clientX, clientY) {
+          if (done) return;
+          const rect = canvas.getBoundingClientRect();
+          const x = ((clientX - rect.left) / rect.width) * size;
+          const y = ((clientY - rect.top) / rect.height) * size;
+          ctx.globalCompositeOperation = 'destination-out';
+          ctx.beginPath();
+          ctx.arc(x, y, 24, 0, Math.PI * 2);
+          ctx.fill();
+
+          const data = ctx.getImageData(0, 0, size, size).data;
+          let cleared = 0;
+          for (let i = 3; i < data.length; i += 32) {
+            if (data[i] === 0) cleared++;
+          }
+          if (cleared / (data.length / 32) > 0.42) {
+            done = true;
+            canvas.classList.add('done');
+            playChime();
+            showCat(PHOTO_CATS[idx]);
+          }
+        }
+
+        canvas.addEventListener('mousedown', e => { drawing = true; scratch(e.clientX, e.clientY); });
+        window.addEventListener('mouseup', () => drawing = false);
+        canvas.addEventListener('mousemove', e => { if (drawing) scratch(e.clientX, e.clientY); });
+
+        canvas.addEventListener('touchstart', e => {
+          drawing = true;
+          const t = e.touches[0];
+          scratch(t.clientX, t.clientY);
+        }, { passive: true });
+        canvas.addEventListener('touchmove', e => {
+          if (!drawing) return;
+          const t = e.touches[0];
+          scratch(t.clientX, t.clientY);
+        }, { passive: true });
+        canvas.addEventListener('touchend', () => drawing = false);
+      });
+    }
+
+    function revealAllPhotos() {
+      document.querySelectorAll('.scratch-canvas').forEach(c => c.classList.add('done'));
+      playChime();
+      showCat('সবগুলো ছবি একদম দারুণ লাগছে! 😍');
+    }
+
+    function openLightbox(src) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxModal').classList.add('show');
+    }
+
+    // Customize Modal
+    function openCustomize() {
+      document.getElementById('inputName').value = document.getElementById('letterHeading').textContent;
+      document.getElementById('inputBody').value = document.getElementById('letterBody').textContent;
+      document.getElementById('inputSign').value = document.getElementById('letterSign').textContent;
+      document.getElementById('customModal').classList.add('show');
+    }
+    function closeCustomize() {
+      document.getElementById('customModal').classList.remove('show');
+    }
+    function saveCustomize() {
+      document.getElementById('letterHeading').textContent = document.getElementById('inputName').value;
+      document.getElementById('letterBody').textContent = document.getElementById('inputBody').value;
+      document.getElementById('letterSign').textContent = document.getElementById('inputSign').value;
+      closeCustomize();
+    }
+
+    function restartAll() {
+      stopBGM();
+      stopFireworks();
+      blownCount = 0;
+      document.querySelectorAll('.candle').forEach(c => {
+        c.classList.remove('out');
+        const sm = c.querySelector('.smoke');
+        if (sm) sm.remove();
+      });
+      document.getElementById('toStep3Btn').classList.add('hidden');
+      document.getElementById('curtainOverlay').classList.remove('open');
+      scratchInitialized = false;
+      renderBalloons();
+      goStep(1);
+    }
+
+    // Boot
+    renderBalloons();
+  </script>
+</body>
+</html>
